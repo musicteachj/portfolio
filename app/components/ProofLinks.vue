@@ -13,7 +13,8 @@ const isExternal = (href: string) => /^https?:/.test(href)
   <ul class="proof" role="list" :class="{ 'proof--3': variant === 'page' }" :aria-label="label">
     <li v-for="item in items" :key="item.key">
       <template v-if="item.href">
-        <a v-if="isExternal(item.href)" :href="item.href"><span v-if="item.key === 'case' && projectName" class="sr-only">{{ projectName }}</span> {{ item.label }} <span class="state">{{ item.sub }}</span></a>
+        <!-- Code and Live demo leave the site, so they open in a new tab. -->
+        <a v-if="isExternal(item.href)" :href="item.href" target="_blank" rel="noopener noreferrer">{{ item.label }} <span class="state">{{ item.sub }}</span><span class="sr-only"> (opens in a new tab)</span></a>
         <NuxtLink v-else :to="item.href"><span v-if="item.key === 'case' && projectName" class="sr-only">{{ projectName }}</span> {{ item.label }} <span class="state">{{ item.sub }}</span></NuxtLink>
       </template>
       <span v-else class="proof-off" role="link" aria-disabled="true">{{ item.label }} <span class="state">{{ item.sub }}</span></span>
