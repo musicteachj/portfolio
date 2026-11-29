@@ -41,6 +41,22 @@ it('enabled external items render plain anchors', async () => {
   expect(w.find('ul').attributes('aria-label')).toBe('Open Door links')
 })
 
+it('external links open in a new tab and say so to screen readers', async () => {
+  const w = await mountSuspended(ProofLinks, {
+    props: { items: proofItems(projects[0]!, 'home'), label: 'Open Door links' },
+  })
+  const external = w.findAll('a').filter((a) => /^https?:/.test(a.attributes('href') ?? ''))
+  expect(external.length).toBeGreaterThan(0)
+  for (const a of external) {
+    expect(a.attributes('target')).toBe('_blank')
+    expect(a.attributes('rel')).toBe('noopener noreferrer')
+    expect(a.find('.sr-only').text()).toBe('(opens in a new tab)')
+  }
+  // Case study and Video stay on the site and keep the same tab.
+  const internal = w.findAll('a').filter((a) => (a.attributes('href') ?? '').startsWith('/'))
+  for (const a of internal) expect(a.attributes('target')).toBeUndefined()
+})
+
 it('page variant uses the 3-column proof grid and omits case study', async () => {
   const w = await mountSuspended(ProofLinks, {
     props: { items: proofItems(projects[0]!, 'page'), label: 'Open Door links', variant: 'page', projectName: 'Open Door' },
