@@ -98,8 +98,8 @@ test('intro content and buttons', () => {
   ).toEqual([
     ['Résumé (PDF)', '/resume.pdf'],
     ['Email', '/contact'],
-    ['GitHub', 'https://github.com/musicteachj'],
-    ['LinkedIn', 'https://www.linkedin.com/in/james-littlefield-93037713b/'],
+    ['GitHub (opens in a new tab)', 'https://github.com/musicteachj'],
+    ['LinkedIn (opens in a new tab)', 'https://www.linkedin.com/in/james-littlefield-93037713b/'],
   ])
 })
 
