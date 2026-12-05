@@ -4,7 +4,7 @@ import IntroHero from '../../app/components/IntroHero.vue'
 import ContactSection from '../../app/components/ContactSection.vue'
 import { site } from '../../app/data/site'
 
-const social = [site.githubUrl, site.linkedinUrl]
+const social: string[] = [site.githubUrl, site.linkedinUrl]
 
 for (const [name, component] of [['IntroHero', IntroHero], ['ContactSection', ContactSection]] as const) {
   it(`${name}: GitHub and LinkedIn open in a new tab and say so to screen readers`, async () => {
