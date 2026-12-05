@@ -16,8 +16,9 @@ const emailHref = useEmailHref()
         <div class="actions">
           <a class="btn btn--primary" :href="site.resumePath">Résumé (PDF)</a>
           <a class="btn" :href="emailHref">Email</a>
-          <a class="btn" :href="site.githubUrl">GitHub</a>
-          <a class="btn" :href="site.linkedinUrl">LinkedIn</a>
+          <!-- GitHub and LinkedIn leave the site, so they open in a new tab. -->
+          <a class="btn" :href="site.githubUrl" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+          <a class="btn" :href="site.linkedinUrl" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
         </div>
       </div>
       <div class="portrait-wrap">

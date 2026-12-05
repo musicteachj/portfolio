@@ -12,8 +12,9 @@ const emailHref = useEmailHref()
         <p>Send a message here, or reach me directly.</p>
         <ul class="direct" role="list">
           <li><a :href="emailHref">Email</a></li>
-          <li><a :href="site.linkedinUrl">LinkedIn</a></li>
-          <li><a :href="site.githubUrl">GitHub</a></li>
+          <!-- LinkedIn and GitHub leave the site, so they open in a new tab. -->
+          <li><a :href="site.linkedinUrl" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a :href="site.githubUrl" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
           <li><a :href="site.resumePath">Résumé (PDF)</a></li>
         </ul>
       </div>
