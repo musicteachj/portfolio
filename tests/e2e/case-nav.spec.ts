@@ -203,10 +203,21 @@ test.describe('a direct hash landing with slow fonts @cross-browser', () => {
     await page.mouse.move(640, 400)
     await page.mouse.wheel(0, 600)
     await waitForScrollIdle(page)
-    const before = await scrollY(page)
+    // Record any scroll the app asks for from here on. The scroll position itself can still
+    // move: Chromium and Firefox anchor the reader as the text above reflows, by however much
+    // the copy and the fallback font make it reflow.
+    await page.evaluate(() => {
+      const w = window as unknown as { __asked: unknown[] }
+      w.__asked = []
+      const scrollTo = window.scrollTo.bind(window)
+      window.scrollTo = ((...args: Parameters<typeof window.scrollTo>) => {
+        w.__asked.push(args[0])
+        scrollTo(...args)
+      }) as typeof window.scrollTo
+    })
     await letFontsIn(page)
-    // Within a few pixels: the font swap may reflow text, but there is no jump back.
-    expect(Math.abs((await scrollY(page)) - before)).toBeLessThan(150)
+    // No jump back: the app asked for no scroll, and the reader is still well past the section.
+    expect(await page.evaluate(() => (window as unknown as { __asked: unknown[] }).__asked)).toEqual([])
     expect(Math.abs(await offBy(page))).toBeGreaterThan(300)
   })
 })
