@@ -117,7 +117,7 @@ export const projects: Project[] = [
             miss: true,
           },
         ],
-        note: '207-item eval set, 3 trials each. Rows without a target had none listed. Two results miss their targets.',
+        note: "207-item eval set, 3 trials each. Rows without a target had none listed. Two results miss their targets. These runs measured prompt 2026-11.4; production runs 2026-11.5, which only changed how a time-off request's status is described.",
       },
       decisions: [
         {
@@ -134,7 +134,7 @@ export const projects: Project[] = [
         },
         {
           title: 'Written down',
-          text: '22 architecture decision records cover choices like these.',
+          text: '25 architecture decision records cover choices like these.',
         },
       ],
       gallery: [
@@ -298,7 +298,7 @@ export const projects: Project[] = [
             values: ['36', '7'],
           },
         ],
-        note: '12 labels with planted defects, 144 conversations, $5.28. Later fixes brought Haiku with tools to 35 of 36. A photo read takes about 5 s and costs at most $0.11. 3,054 unit and 95 browser tests.',
+        note: '12 labels with planted defects, 144 conversations, $5.28. Later fixes brought Haiku with tools to 35 of 36. A photo read takes about 5 s and costs at most $0.11. 3,394 unit and 96 browser tests.',
       },
       decisions: [
         {
@@ -316,6 +316,10 @@ export const projects: Project[] = [
         {
           title: 'Security fix',
           text: 'A worst-case check went from 308 s to under 1 s.',
+        },
+        {
+          title: 'Invisible characters',
+          text: 'A zero-width space inside "eggplant" made the allergen rule read "egg", a false clearance. Invisible characters are now removed from every field before a label is drawn or judged.',
         },
       ],
       gallery: [
@@ -362,8 +366,8 @@ export const projects: Project[] = [
       { group: 'Infra', items: 'Docker, AWS ECS on EC2, GitHub Actions' },
     ],
     stats: [
-      { value: '1,031', label: 'Automated tests' },
-      { value: '8', label: 'Audit findings fixed (1 critical, 7 high)' },
+      { value: '21', unit: '/21', label: 'Red-team briefs handled' },
+      { value: '72', unit: '%', label: 'Less input cost on a cached generation' },
       { value: '6', label: 'Semantic matches per generation, plus pinned voice passages' },
     ],
     hero: {
@@ -387,14 +391,16 @@ export const projects: Project[] = [
         'Branded documents exported to Word, PDF, and PowerPoint',
         '"Learn from an image": upload a logo or brand guide and Claude proposes colors, fonts, and voice for review',
         'Every generation shows which brand passages it used and their scores',
+        'A public `/metrics` page with 30 days of time to first text, cost per generation, and refusal rate',
       ],
       howAiWorks: {
         intro: 'Retrieval decides what Claude sees; two passes decide how it writes.',
         points: [
-          'Voice and content-pillar passages are always included, plus the top 6 semantic matches, fetched together and deduplicated.',
+          "The brand's voice and content-pillar passages are always included, in a cached system prompt. The brief brings the top 6 semantic matches.",
           'The copy streams over SSE into the live preview.',
-          'A strict forced tool call then returns the structured fields: headline, body, CTA, hashtag.',
-          'Retrieved brand material is escaped inside a fenced block to resist prompt injection.',
+          'A second call returns the structured fields (headline, body, CTA, hashtag) as JSON held to a strict schema.',
+          'Brand material and the brief sit inside fenced blocks to resist prompt injection.',
+          'Off-topic or harmful briefs get a fixed refusal token, shown as a friendly message, with no extra model call.',
         ],
       },
       architecture: {
@@ -445,8 +451,8 @@ export const projects: Project[] = [
                 text: '',
               },
               {
-                title: 'Forced tool call',
-                text: 'Structured fields',
+                title: 'Structured output',
+                text: 'Strict schema',
               },
               {
                 title: 'Render and save',
@@ -465,8 +471,16 @@ export const projects: Project[] = [
             values: ['Threshold 0.75, scored on a lexical test store'],
           },
           {
+            label: 'Red team on Claude Sonnet 5.5 (harmful, off-topic, and injection briefs)',
+            values: ['21 of 21, plus 3 of 3 with poisoned brand documents'],
+          },
+          {
+            label: 'Prompt caching (3,363-token cached prefix)',
+            values: ['About 72% less input cost when a generation reuses it'],
+          },
+          {
             label: 'Automated tests',
-            values: ['1,031 (757 server, 274 client)'],
+            values: ['1,222 (943 server, 279 client)'],
           },
           {
             label: 'July security audit',
@@ -495,6 +509,10 @@ export const projects: Project[] = [
         {
           title: 'Pinned pillars',
           text: 'Content pillars were being crowded out of retrieval, so they are now always included.',
+        },
+        {
+          title: 'Prompt caching',
+          text: 'The pinned voice and pillars moved into the system prompt, ordered so the same brand always renders the same prefix and the cache holds.',
         },
       ],
       gallery: [
@@ -541,8 +559,8 @@ export const projects: Project[] = [
       },
     ],
     stats: [
-      { value: '826', label: 'Automated tests' },
-      { value: '30', label: 'AI calls per demo guest, capped' },
+      { value: '920', label: 'Automated tests' },
+      { value: '24', unit: '/24', label: 'AI eval runs passed, half of them prompt injection' },
       { value: '$0.15', label: 'AI spend per demo guest, capped' },
     ],
     hero: {
@@ -573,9 +591,10 @@ export const projects: Project[] = [
           'Each task goes to the smallest model that does it well, and every structured answer goes through a schema.',
         points: [
           'Claude Haiku 5.5 handles quick edits (bullets, summaries); Claude Sonnet 5.5 handles tailoring, ATS checks, cover letters, and import parsing.',
-          'Tailoring, ATS, and parsing each force a single tool call with a JSON schema. The server clamps scores and trims lists.',
+          'Tailoring, ATS, and parsing return JSON through structured outputs with strict schemas. The server clamps scores and trims lists.',
           'Bullets are sent with IDs, so the model can only point at bullets that exist. Prompts forbid inventing employers, metrics, or skills.',
-          'Contact details are never sent to the model.',
+          "The visitor's resume and job description reach Claude only inside tags the prompt calls data, and any tag written inside them is defused.",
+          'Editing features never send contact details to the model. Importing a resume is the exception, since parsing it means sending its text.',
         ],
       },
       architecture: {
@@ -606,7 +625,7 @@ export const projects: Project[] = [
               },
               {
                 title: 'Claude',
-                text: 'Forced tool call',
+                text: 'Structured output',
               },
               {
                 title: 'Normalize',
@@ -626,7 +645,11 @@ export const projects: Project[] = [
         rows: [
           {
             label: 'Automated tests',
-            values: ['826 (539 server, 287 client), plus 98 browser tests'],
+            values: ['920 (633 server, 287 client), plus 98 browser tests'],
+          },
+          {
+            label: 'AI evals (12 live cases, 6 of them prompt injection)',
+            values: ['24 of 24 runs passed'],
           },
           {
             label: 'AI per demo guest',
@@ -655,6 +678,10 @@ export const projects: Project[] = [
         {
           title: 'Missing context',
           text: 'A bug left dates and locations out of the text sent to Claude, so the ATS check flagged them as missing. Fixed.',
+        },
+        {
+          title: 'Untrusted input',
+          text: 'Before the input hardening, a job description could make the cover letter follow its own instructions, in both eval runs. With the input tagged and its tags defused, every injection case passes.',
         },
       ],
       gallery: [
