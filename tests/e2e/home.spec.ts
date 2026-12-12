@@ -12,7 +12,7 @@ test('first Tab focuses the skip link and it moves focus to main', async ({ page
   await expect(page.locator('main#main')).toBeFocused()
 })
 
-test('résumé link serves the PDF', async ({ request }) => {
+test('the résumé PDF is still served at its old URL', async ({ request }) => {
   const r = await request.get('/resume.pdf')
   expect(r.status()).toBe(200)
   expect(r.headers()['content-type']).toContain('application/pdf')

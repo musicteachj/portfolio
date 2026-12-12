@@ -4,13 +4,18 @@ import { imageSize } from '../helpers/image-size'
 import { repoPath } from '../helpers/paths'
 import { exists, html, read } from './helpers'
 
-test('header nav uses clean section URLs and the stable résumé path', () => {
+test('header nav uses clean section URLs', () => {
   const nav = html('index.html').querySelector('nav[aria-label="Primary"]')!
   expect(nav.querySelectorAll('a').map((a) => [a.text.trim(), a.getAttribute('href')])).toEqual([
     ['Projects', '/projects'],
     ['Contact', '/contact'],
-    ['Résumé', '/resume.pdf'],
   ])
+})
+
+test('no page links to the résumé PDF while it is hidden', () => {
+  for (const f of ['index.html', 'contact/index.html', 'projects/resumeiq/index.html', '404.html']) {
+    expect(html(f).querySelectorAll('a[href$=".pdf"]'), f).toHaveLength(0)
+  }
 })
 
 test('skip link targets main on every page', () => {
@@ -96,7 +101,6 @@ test('intro content and buttons', () => {
       .querySelectorAll('a')
       .map((a) => [a.text.trim(), a.getAttribute('href')]),
   ).toEqual([
-    ['Résumé (PDF)', '/resume.pdf'],
     ['Email', '/contact'],
     ['GitHub (opens in a new tab)', 'https://github.com/musicteachj'],
     ['LinkedIn (opens in a new tab)', 'https://www.linkedin.com/in/james-littlefield-93037713b/'],
@@ -142,9 +146,9 @@ test('nav marks only the current section in prerendered HTML', () => {
     html(f)
       .querySelectorAll('nav[aria-label="Primary"] a')
       .map((a) => a.getAttribute('aria-current') ?? null)
-  expect(marks('index.html')).toEqual([null, null, null])
-  expect(marks('projects/index.html')).toEqual(['location', null, null])
-  expect(marks('contact/index.html')).toEqual([null, 'location', null])
+  expect(marks('index.html')).toEqual([null, null])
+  expect(marks('projects/index.html')).toEqual(['location', null])
+  expect(marks('contact/index.html')).toEqual([null, 'location'])
 })
 
 test('wordmark has no aria-current on section URLs', () => {

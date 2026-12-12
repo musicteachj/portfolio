@@ -1,11 +1,11 @@
 export const site = {
   name: 'James Littlefield',
   role: 'AI Engineer',
-  lede: 'I build LLM applications that do real work: agents that call tools, retrieval over private data, and structured generation, shipped as full-stack products.',
-  support: 'Senior software engineer at Surface Design Solutions. 8+ years building full-stack software.',
-  status: 'Open to AI engineering roles',
+  lede: 'I build LLM applications that do real work: agents that call tools, retrieval over private data, and structured generation, shipped as full-stack products. I also help teams adopt AI, turning business needs into custom workflows, agents, and Claude connectors that tie into the systems they already use.',
+  support: 'AI Product Engineer at Force Marketing.',
   githubUrl: 'https://github.com/musicteachj',
   linkedinUrl: 'https://www.linkedin.com/in/james-littlefield-93037713b/',
+  // Not linked anywhere for now (hidden until the PDF is updated); the file still ships at this path.
   resumePath: '/resume.pdf',
   // The address is stored in two parts so it never appears whole in the source or the output.
   emailUser: 'jameslittlefield3',
@@ -24,7 +24,6 @@ export const site = {
   role: string
   lede: string
   support: string
-  status: string
   githubUrl: string
   linkedinUrl: string
   resumePath: string
