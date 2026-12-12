@@ -42,8 +42,14 @@ it('enabled external items render plain anchors', async () => {
 })
 
 it('external links open in a new tab and say so to screen readers', async () => {
+  // The live data has every external link off, so turn them on here.
+  const p = projects[0]!
+  const allOn = {
+    ...p,
+    links: { ...p.links, code: { ...p.links.code, enabled: true }, demo: { ...p.links.demo, enabled: true } },
+  }
   const w = await mountSuspended(ProofLinks, {
-    props: { items: proofItems(projects[0]!, 'home'), label: 'Open Door links' },
+    props: { items: proofItems(allOn, 'home'), label: 'Open Door links' },
   })
   const external = w.findAll('a').filter((a) => /^https?:/.test(a.attributes('href') ?? ''))
   expect(external.length).toBeGreaterThan(0)

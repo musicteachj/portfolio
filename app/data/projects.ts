@@ -39,8 +39,8 @@ export const projects: Project[] = [
     },
     frameLabel: 'Open Door',
     links: {
-      code: { url: `${github}open-door`, enabled: true },
-      demo: { url: 'https://opendoor.jameslittlefield.net', enabled: true },
+      code: { url: `${github}open-door`, enabled: false },
+      demo: { url: 'https://opendoor.jameslittlefield.net', enabled: false },
       video: { enabled: false, durationLabel: '3.5 min' },
     },
     caseStudy: {
@@ -194,8 +194,8 @@ export const projects: Project[] = [
     },
     frameLabel: 'Packwright',
     links: {
-      code: { url: `${github}packwright`, enabled: true },
-      demo: { url: 'https://packwright.jameslittlefield.net', enabled: true },
+      code: { url: `${github}packwright`, enabled: false },
+      demo: { url: 'https://packwright.jameslittlefield.net', enabled: false },
       video: { enabled: false },
     },
     caseStudy: {
@@ -378,8 +378,8 @@ export const projects: Project[] = [
     },
     frameLabel: 'Folio',
     links: {
-      code: { url: `${github}brand-content-studio`, enabled: true },
-      demo: { url: 'https://folio.jameslittlefield.net', enabled: true },
+      code: { url: `${github}brand-content-studio`, enabled: false },
+      demo: { url: 'https://folio.jameslittlefield.net', enabled: false },
       video: { enabled: false },
     },
     caseStudy: {
@@ -539,62 +539,67 @@ export const projects: Project[] = [
     name: 'ResumeIQ',
     typeLabel: 'AI resume builder',
     oneLine:
-      'A resume editor with live preview, AI tailoring to job descriptions, ATS checks, and cover letters.',
+      'A resume builder that keeps your experience in one place and tailors a resume to a job from it, with every claim tied to its source.',
     overview:
-      'A resume builder with a split-screen editor and live preview. Claude sharpens bullet points, tailors a resume to a job description with a match score and missing keywords, runs an ATS check, writes a cover letter, and imports an existing PDF or Word resume.',
+      'A resume builder with a split-screen editor and live preview. Your roles, projects, and skills live in an experience bank. To tailor a resume to a job, a LangGraph workflow picks entries from the bank, asks about gaps, writes a draft where every claim cites its source, then fact-checks and scores it. Claude also sharpens bullets, runs an ATS check, writes cover letters, and imports an existing PDF or Word resume.',
     stack: [
-      { group: 'AI', items: 'Claude Haiku 5.5, Claude Sonnet 5.5, Anthropic SDK' },
+      { group: 'AI', items: 'Claude Haiku 5.5, Claude Sonnet 5.5, Anthropic SDK, LangGraph' },
       {
         group: 'Frontend',
         items: 'React 19, TypeScript, Vite, Tailwind CSS, TanStack Query, Orval (typed API client)',
       },
       {
         group: 'Backend',
-        items: 'Python, Django 5.2, Django REST Framework, drf-spectacular (OpenAPI)',
+        items: 'Python, Django 5.2, Django REST Framework, drf-spectacular (OpenAPI), Server-Sent Events',
       },
-      { group: 'Data', items: 'PostgreSQL 17' },
+      { group: 'Data', items: 'PostgreSQL 17 (app data and LangGraph checkpoints)' },
       {
         group: 'Infra',
-        items: 'Docker, AWS ECS on EC2, SSM Parameter Store, GitHub Actions, CodeQL',
+        items: 'Docker, AWS ECS on EC2, AWS WAF, SSM Parameter Store, GitHub Actions, CodeQL',
       },
     ],
     stats: [
-      { value: '920', label: 'Automated tests' },
+      { value: '1,594', label: 'Automated tests' },
+      { value: '0', unit: '/268', label: 'Unsupported claims in tailored drafts (one big call: 33 of 84)' },
       { value: '24', unit: '/24', label: 'AI eval runs passed, half of them prompt injection' },
-      { value: '$0.15', label: 'AI spend per demo guest, capped' },
     ],
     hero: {
       src: '/images/projects/resumeiq-tailor.png',
       width: 1800,
-      height: 1124,
-      alt: 'ResumeIQ tailor dialog with a pasted job description and an Analyze match button.',
+      height: 1125,
+      alt: 'ResumeIQ tailoring page with a match score of 82, the finished workflow steps, the fact-check results, and the tailored resume with numbered source markers.',
     },
     frameLabel: 'ResumeIQ',
     links: {
-      code: { url: `${github}smart-resume-builder`, enabled: true },
-      demo: { url: 'https://resumeiq.jameslittlefield.net', enabled: true },
+      code: { url: `${github}smart-resume-builder`, enabled: false },
+      demo: { url: 'https://resumeiq.jameslittlefield.net', enabled: false },
       video: { enabled: false },
     },
     caseStudy: {
       overview:
-        'A resume builder with a split-screen editor and live preview. Claude sharpens bullet points, tailors a resume to a job description with a match score and missing keywords, runs an ATS check, writes a cover letter, and imports an existing PDF or Word resume. Exports to PDF, Word, or plain text, with per-guest limits that keep AI costs capped. Sign-up and sign-in are built and tested, but the public demo runs without accounts: one click starts a 24-hour guest with a sample resume.',
+        'A resume builder with a split-screen editor and live preview. Your roles, projects, and skills live in an experience bank. To tailor a resume to a job, a LangGraph workflow picks entries from the bank, asks about gaps, writes a draft where every claim cites its source, then fact-checks and scores it. Claude also sharpens bullets, runs an ATS check, writes cover letters, and imports an existing PDF or Word resume. Exports to PDF, Word, or plain text, with per-guest limits that keep AI costs capped. Sign-up and sign-in are built and tested, but guest mode runs without accounts: one click starts a 24-hour guest with a sample resume and a filled-in experience bank.',
       features: [
         'Split-screen editor with a live, print-accurate preview',
-        'Tailor to a job description: match score, missing keywords, and suggested bullet rewrites',
+        'Experience bank of roles, projects, skills, and facts, each showing where it came from',
+        'Tailor to a job: the workflow picks entries, asks about gaps and missing numbers, and streams each step',
+        "Every line of a tailored draft cites its bank entry, and claims the bank can't support are removed",
         'ATS check with issues and recommendations',
         'Cover letter generation',
         'Import an existing PDF or Word resume, parsed in the browser and reviewed before saving',
-        'Version checkpoint before any AI edit is applied',
+        'Version history, with a checkpoint before any AI edit is applied',
       ],
       howAiWorks: {
         intro:
           'Each task goes to the smallest model that does it well, and every structured answer goes through a schema.',
         points: [
-          'Claude Haiku 5.5 handles quick edits (bullets, summaries); Claude Sonnet 5.5 handles tailoring, ATS checks, cover letters, and import parsing.',
+          'Claude Haiku 5.5 handles quick edits and the light tailoring steps (picking entries, finding gaps, scoring). Claude Sonnet 5.5 writes and fact-checks the tailored draft, and handles ATS checks, cover letters, and import parsing.',
+          'Tailoring is a LangGraph graph: select, find gaps, ask, rewrite, fact-check, score. It stops for your answers with `interrupt()`, resumes from a Postgres checkpoint, and rewrites at most twice.',
+          'Each step streams to the browser as Server-Sent Events. If the connection drops, the run picks up where it left off.',
+          'Before each stretch of a run, its worst-case cost is checked against the remaining budget.',
           'Tailoring, ATS, and parsing return JSON through structured outputs with strict schemas. The server clamps scores and trims lists.',
           'Bullets are sent with IDs, so the model can only point at bullets that exist. Prompts forbid inventing employers, metrics, or skills.',
           "The visitor's resume and job description reach Claude only inside tags the prompt calls data, and any tag written inside them is defused.",
-          'Editing features never send contact details to the model. Importing a resume is the exception, since parsing it means sending its text.',
+          'Editing features never send contact details to the model, and the tailoring workflow drops any question it writes that asks for personal data. Importing a resume is the exception, since parsing it means sending its text.',
         ],
       },
       architecture: {
@@ -637,6 +642,18 @@ export const projects: Project[] = [
               },
             ],
           },
+          {
+            title: 'Tailoring workflow',
+            steps: [
+              { title: 'Select', text: 'Haiku picks bank entries' },
+              { title: 'Find gaps', text: 'Haiku' },
+              { title: 'Ask', text: 'Pauses for your answers' },
+              { title: 'Rewrite', text: 'Sonnet, every line cited' },
+              { title: 'Fact-check', text: 'Sonnet, against the bank' },
+              { title: 'Score', text: 'Haiku' },
+              { title: 'Finish', text: 'Drops unsupported claims' },
+            ],
+          },
         ],
       },
       results: {
@@ -645,15 +662,23 @@ export const projects: Project[] = [
         rows: [
           {
             label: 'Automated tests',
-            values: ['920 (633 server, 287 client), plus 98 browser tests'],
+            values: ['1,594 (1,046 server, 548 client), plus 126 browser tests'],
           },
           {
             label: 'AI evals (12 live cases, 6 of them prompt injection)',
             values: ['24 of 24 runs passed'],
           },
           {
+            label: 'Tailoring eval (8 cases, 3 runs each)',
+            values: ['0 of 268 claims unsupported, against 33 of 84 for a single call'],
+          },
+          {
+            label: 'Cost per tailoring run',
+            values: ['$0.020 typical, $0.043 max'],
+          },
+          {
             label: 'AI per demo guest',
-            values: ['30 calls or $0.15, whichever comes first'],
+            values: ['30 calls or $0.60, whichever comes first'],
           },
           {
             label: 'Burst limit',
@@ -683,14 +708,25 @@ export const projects: Project[] = [
           title: 'Untrusted input',
           text: 'Before the input hardening, a job description could make the cover letter follow its own instructions, in both eval runs. With the input tagged and its tags defused, every injection case passes.',
         },
+        {
+          title: 'A workflow instead of one call',
+          text: "In the eval, a single tailoring call made 33 claims out of 84 that its source didn't support. Splitting the job into steps, with a citation on every line and a fact-check at the end, brought that to 0 of 268, at about twice the cost per run.",
+        },
       ],
       gallery: [
+        {
+          src: '/images/projects/resumeiq-bank.png',
+          width: 1800,
+          height: 1125,
+          alt: 'ResumeIQ experience bank listing roles with their bullets and facts, filters by kind, and where each entry came from.',
+          caption: 'The experience bank that tailoring draws from and cites.',
+        },
         {
           src: '/images/projects/resumeiq-editor.png',
           width: 1800,
           height: 1125,
           alt: 'ResumeIQ split-screen editor with form fields and a live resume preview.',
-          caption: 'Editor with live preview and the daily AI counter.',
+          caption: 'Editor with a live preview.',
         },
       ],
     },
