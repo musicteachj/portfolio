@@ -46,7 +46,7 @@ Use the CSS variables. Do not write hex values in components.
 
 | Token | Value | Role |
 |---|---|---|
-| `--pass` | `#3d6650` | Success text, the status dot |
+| `--pass` | `#3d6650` | Success text |
 | `--pass-soft` | `#e7eee9` | Success background |
 | `--miss` | `#9a5800` | A missed result in a results table |
 | `--error` | `#a32b22` | Error text and invalid field borders |
@@ -162,7 +162,7 @@ Case study pages (`app/components/case/`):
 - `InlineText`: renders text with backtick segments as inline code.
 - `PrevNext`: links to the neighboring projects.
 
-Shared styles in `ui.css`: `.btn` and `.btn--primary` (buttons), `.actions` (a row of buttons) and `.status` (a green dot with a label).
+Shared styles in `ui.css`: `.btn` and `.btn--primary` (buttons), and `.actions` (a row of buttons).
 
 ## Responsive rules
 

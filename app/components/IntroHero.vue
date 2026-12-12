@@ -12,10 +12,8 @@ const emailHref = useEmailHref()
         <p class="hero-role">{{ site.role }}</p>
         <p class="hero-lede">{{ site.lede }}</p>
         <p class="hero-support">{{ site.support }}</p>
-        <p class="status">{{ site.status }}</p>
         <div class="actions">
-          <a class="btn btn--primary" :href="site.resumePath">Résumé (PDF)</a>
-          <a class="btn" :href="emailHref">Email</a>
+          <a class="btn btn--primary" :href="emailHref">Email</a>
           <!-- GitHub and LinkedIn leave the site, so they open in a new tab. -->
           <a class="btn" :href="site.githubUrl" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
           <a class="btn" :href="site.linkedinUrl" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
@@ -47,7 +45,6 @@ const emailHref = useEmailHref()
 .hero-role { font-size: var(--t-display); letter-spacing: -0.035em; line-height: 1.02; font-weight: 600; color: var(--ink-3); }
 .hero-lede { font-size: var(--t-lede); line-height: 1.5; margin-top: var(--s-6); max-width: 40ch; }
 .hero-support { margin-top: var(--s-3); color: var(--ink-2); font-size: var(--t-small); }
-.hero .status { margin-top: var(--s-5); }
 .portrait-stage { background: var(--soft); border-radius: var(--r-stage); padding: clamp(10px, 2vw, 22px); }
 .portrait-stage :deep(picture) { display: block; }
 .portrait-stage :deep(.portrait) { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 30%; border-radius: var(--r-frame); }
@@ -69,7 +66,6 @@ const emailHref = useEmailHref()
   .intro > *:nth-child(3) { animation-delay: 100ms; }
   .intro > *:nth-child(4) { animation-delay: 150ms; }
   .intro > *:nth-child(5) { animation-delay: 200ms; }
-  .intro > *:nth-child(6) { animation-delay: 250ms; }
   .portrait-wrap { animation-delay: 120ms; }
   @keyframes settle { to { opacity: 1; transform: none; } }
 }

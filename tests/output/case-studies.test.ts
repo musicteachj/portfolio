@@ -41,15 +41,15 @@ test('case study proof links follow the data: enabled ones link out, the rest ar
   }
 })
 
-test('the live apps link their demo and code', () => {
-  for (const [slug, demo, code] of [
-    ['open-door', 'https://opendoor.jameslittlefield.net', 'https://github.com/musicteachj/open-door'],
-    ['packwright', 'https://packwright.jameslittlefield.net', 'https://github.com/musicteachj/packwright'],
-    ['folio', 'https://folio.jameslittlefield.net', 'https://github.com/musicteachj/brand-content-studio'],
-    ['resumeiq', 'https://resumeiq.jameslittlefield.net', 'https://github.com/musicteachj/smart-resume-builder'],
-  ] as const) {
-    const hrefs = page(slug).querySelectorAll('.cs-intro .proof a').map((a) => a.getAttribute('href'))
-    expect(hrefs).toEqual(expect.arrayContaining([demo, code]))
+test('project links are off: only the case study links, code and demo show as disabled', () => {
+  const home = html('index.html')
+  for (const p of projects) {
+    const block = home.querySelector(`section[aria-labelledby="h-${p.anchorId}"] .proof`)!
+    expect(block.querySelectorAll('a').map((a) => a.getAttribute('href')), p.slug).toEqual([`/projects/${p.slug}`])
+    expect(block.querySelectorAll('[aria-disabled="true"]').map((s) => s.text), p.slug).toEqual(
+      expect.arrayContaining([expect.stringContaining('Code'), expect.stringContaining('Live demo')]),
+    )
+    expect(page(p.slug).querySelectorAll('.cs-intro .proof a'), p.slug).toHaveLength(0)
   }
 })
 

@@ -1,4 +1,4 @@
-/* Shared UI: buttons, actions row, status pill. */
+/* Shared UI: buttons and the actions row. */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); min-height: var(--tap); padding: 0 16px;
   border-radius: var(--r-ctl); border: 1px solid var(--field-border); background: var(--surface); color: var(--ink);
@@ -8,5 +8,3 @@
 .btn--primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .btn--primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--on-accent); }
 .actions { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-5); }
-.status { display: inline-flex; align-items: center; gap: 10px; font-size: var(--t-small); color: var(--ink-2); }
-.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--pass); box-shadow: 0 0 0 3px var(--pass-soft); flex: none; }

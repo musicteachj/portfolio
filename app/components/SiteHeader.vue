@@ -18,7 +18,6 @@ const current = (to: string) => (route.path === to ? 'location' : undefined)
       <SectionLink class="wordmark" to="/" :aria-current="route.path === '/' ? 'page' : undefined"><span class="wordmark-mark" aria-hidden="true"><span /></span>{{ site.name }}</SectionLink>
       <nav class="topnav" aria-label="Primary">
         <SectionLink v-for="l in links" :key="l.to" :to="l.to" :aria-current="current(l.to)">{{ l.label }}</SectionLink>
-        <a :href="site.resumePath">Résumé</a>
       </nav>
     </div>
   </header>

@@ -86,9 +86,11 @@ Each case study has three links in `app/data/projects.ts`, under `links`. They a
 - Live demo: set `demo.url` and `demo.enabled: true`.
 - Video: set `video.enabled: true` plus `src` and `poster`. Add `captions` (a `.vtt` file) and `description` if you have them. Put the files in `public/videos/`, then reference them as `/videos/<name>`. To swap in a better version later, replace the file.
 
-Then run `npm test` and `npm run test:e2e`. Some tests pin the current disabled state and will need updating along with the data.
+Then run `npm test`, `npm run test:output` and `npm run test:e2e`. The output test "project links are off" in `tests/output/case-studies.test.ts` pins the all-disabled state, so update it along with the data.
 
 ### Replace the resume
+
+The site doesn't link to the résumé right now: the header, hero and Contact links were removed until the PDF is updated. The file still ships at `/resume.pdf`, and `site.resumePath` is kept for when the links come back (the output test "no page links to the résumé PDF while it is hidden" will need updating then).
 
 Swap `public/resume.pdf` for the new file. The résumé contains an email address, and `check-seo` fails if the address appears anywhere in the generated output. `resume.pdf` is the one listed exception, in `EMAIL_ALLOWED` in `scripts/check-seo.ts`. If the new PDF has no email address, remove that entry so the check covers the PDF too.
 
